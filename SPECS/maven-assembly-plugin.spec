@@ -4,16 +4,16 @@
 
 Name:           %{?scl_prefix}%{pkg_name}
 Version:        2.4
-Release:        8.6%{?dist}
+Release:        8.9%{?dist}
 Summary:        Maven Assembly Plugin
 License:        ASL 2.0
 URL:            http://maven.apache.org/plugins/maven-assembly-plugin/
 Source0:        http://repo2.maven.org/maven2/org/apache/maven/plugins/%{pkg_name}/%{version}/%{pkg_name}-%{version}-source-release.zip
 BuildArch:      noarch
 
-BuildRequires:  %{?scl_prefix}maven-local
+BuildRequires:  %{?scl_prefix_java_common}maven-local
 BuildRequires:  %{?scl_prefix}mvn(org.apache.maven.plugin-tools:maven-plugin-annotations)
-BuildRequires:  %{?scl_prefix}mvn(org.apache.maven.plugins:maven-plugins)
+BuildRequires:  %{?scl_prefix}mvn(org.apache.maven.plugins:maven-plugins:pom:)
 BuildRequires:  %{?scl_prefix}mvn(org.apache.maven.shared:file-management)
 BuildRequires:  %{?scl_prefix}mvn(org.apache.maven.shared:maven-common-artifact-filters)
 BuildRequires:  %{?scl_prefix}mvn(org.apache.maven.shared:maven-filtering)
@@ -61,6 +61,7 @@ set -e -x
 %{?scl:EOF}
 
 %files -f .mfiles
+%dir %{_mavenpomdir}/%{pkg_name}
 %dir %{_javadir}/%{pkg_name}
 %doc LICENSE NOTICE
 
@@ -68,6 +69,18 @@ set -e -x
 %doc LICENSE NOTICE
 
 %changelog
+* Thu Jan 15 2015 Mikolaj Izdebski <mizdebsk@redhat.com> - 2.4-8.9
+- Add directory ownership on %%{_mavenpomdir} subdir
+
+* Wed Jan 14 2015 Mikolaj Izdebski <mizdebsk@redhat.com> - 2.4-8.8
+- Fix BR on maven-plugins parent POM
+
+* Tue Jan 13 2015 Michael Simacek <msimacek@redhat.com> - 2.4-8.8
+- Mass rebuild 2015-01-13
+
+* Tue Jan 06 2015 Michael Simacek <msimacek@redhat.com> - 2.4-8.7
+- Mass rebuild 2015-01-06
+
 * Mon May 26 2014 Mikolaj Izdebski <mizdebsk@redhat.com> - 2.4-8.6
 - Mass rebuild 2014-05-26
 
